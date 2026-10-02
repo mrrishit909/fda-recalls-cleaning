@@ -1,10 +1,12 @@
-"""Step 5: charts.   ./venv/bin/python charts.py -> charts/01_where.png, 02_lag.png, 03_reasons.png"""
+"""Step 6: charts.   ./venv/bin/python charts.py -> charts/00_parser.png, 01_where.png, 02_lag.png, 03_reasons.png"""
 from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
+
+from clean import classify_distribution
 
 HERE = Path(__file__).parent
 R = HERE / "results"
@@ -17,14 +19,39 @@ plt.rcParams.update({"figure.facecolor": BG, "axes.facecolor": BG, "savefig.face
                      "font.family": ["Helvetica Neue", "Arial", "DejaVu Sans"], "font.size": 11, "axes.titlesize": 13,
                      "axes.titlelocation": "left", "axes.titlepad": 12})
 TYPES = ["food", "drug", "device"]
+# real distribution texts (event IDs) with the parser's live output; the last is a holdout miss
+EXAMPLES = ["49085", "66043", "61856", "63720", "49033", "61253", "62608", "96758"]
 
 
 def save(fig, name):
     fig.tight_layout(); fig.savefig(HERE / "charts" / name, dpi=150); plt.close(fig)
 
 
+def parser_table():
+    d = pd.read_parquet(HERE / "data" / "recalls.parquet")
+    ev = d.sort_values("recall_number").groupby("event_id").first()
+    fig, ax = plt.subplots(figsize=(9.33, 5.2))
+    ax.axis("off")
+    ax.text(0, 1.0, "distribution_pattern, as FDA wrote it", color=DIM, fontsize=10, transform=ax.transAxes)
+    ax.text(0.6, 1.0, "parsed", color=DIM, fontsize=10, transform=ax.transAxes)
+    for i, e in enumerate(EXAMPLES):
+        text = ev.loc[e, "distribution"]
+        cls, states = classify_distribution(text)
+        y = 0.9 - i * 0.115
+        ax.text(0, y, text if len(text) <= 58 else text[:56] + "…", color=INK, fontsize=10.5, family="monospace", transform=ax.transAxes)
+        ok = e != "96758"
+        ax.text(0.6, y, cls, color=BLUE if ok else ORANGE, fontsize=10.5, transform=ax.transAxes)
+        ax.text(0.6, y - 0.045, " ".join(sorted(states)) or "(no states)", color=DIM, fontsize=9, transform=ax.transAxes)
+        if not ok:
+            ax.text(1.0, y, "miss: New England = 6 states", color=ORANGE, fontsize=9, ha="right", transform=ax.transAxes)
+    fig.suptitle("Free text in, countable fields out: FDA recall distribution text and what the parser makes of it",
+                 x=0.01, ha="left", fontsize=12.5, color=INK)
+    save(fig, "00_parser.png")
+
+
 def main():
     (HERE / "charts").mkdir(exist_ok=True)
+    parser_table()
 
     dc = pd.read_csv(R / "distribution_classes.csv")
     group = {"nationwide": "nationwide", "named states": "named states", "outside the US only": "outside the US only"}

@@ -41,7 +41,7 @@ the export date.
 4. **Reason and quantity.** Ordered regex rules put each recall reason into one class (Listeria, undeclared allergen,
    sterility, …). A number and unit are extracted where the quantity text gives one.
 5. **Check.** `check.py` scores the parser against hand labels and recomputes the counts from the raw JSON in DuckDB.
-6. **Charts.**
+6. **Charts**, including real distribution texts beside what the parser makes of them (`charts/00_parser.png`).
 
 ## How well the parser works
 
