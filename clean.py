@@ -27,6 +27,8 @@ STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "C
 WORDLIKE = {"IN", "OR", "ME", "OK", "HI", "ID", "DE", "MA", "CO", "LA", "PA", "AL", "GA", "MD", "NE", "OH", "WA", "MO", "ND", "MS", "MT", "SD"}
 # full names, longest first so "West Virginia" wins over "Virginia"; "Washington" only when not "Washington, DC" / "D.C."
 NAMES = sorted(((n, c) for c, n in STATES.items()), key=lambda x: -len(x[0]))
+# a run of 3+ two-letter codes ("CT FL GA IN MA", "GA. NH, MA") is a list even with only spaces between them
+CODE_RUN = re.compile(r"(?<![A-Za-z])(?:[A-Z]{2}(?![A-Za-z])[\s,;/&.]*){3,}")
 NATIONWIDE = re.compile(r"nation\s*-?\s*wide|all (50 )?states|all u\.?s\.? states|throughout the (us|u\.s\.|united states)|entire (us|u\.s\.|united states)", re.I)
 FOREIGN = re.compile(r"worldwide|international|foreign|overseas|canada|mexico|puerto rico only|europe|japan|china|australia|"
                      r"united kingdom|\buk\b|germany|korea|taiwan|brazil|india|israel|philippines|guam", re.I)
@@ -47,7 +49,7 @@ UNITS = [("pounds", r"pounds?|lbs?\.?"), ("cases", r"cases?|cs\b"), ("bottles", 
 
 def states_in(text):
     """Set of USPS codes a distribution text names, by code or full name. Codes that are also English words count only
-    inside a list (next to a comma, 'and' or a slash) or when the text is not written in capitals."""
+    inside a list (next to a comma, 'and' or a slash, or in a run of 3+ codes) or when the text is not written in capitals."""
     if not text:
         return set()
     # two-letter codes after a foreign-distribution marker are countries (CA Canada, IN India, DE Germany ...), not states
@@ -61,12 +63,15 @@ def states_in(text):
     if re.search(r"\bD\.\s?C\.?", t):                              # "Washington, D.C." / "D.C."
         found.add("DC")
     caps = sum(ch.isupper() for ch in t) > 0.6 * max(1, sum(ch.isalpha() for ch in t))
+    runs = [m.span() for m in CODE_RUN.finditer(t)
+            if sum(c in STATES for c in re.findall(r"[A-Z]{2}", m.group(0))) >= max(3, 0.8 * len(re.findall(r"[A-Z]{2}", m.group(0))))]
     for m in re.finditer(r"(?<![A-Za-z])([A-Z]{2})(?![A-Za-z])", t):
         code = m.group(1)
         if code not in STATES:
             continue
         before, after = t[max(0, m.start() - 6):m.start()], t[m.end():m.end() + 6]
-        in_list = bool(re.search(r"[,/;&]\s*$|\band\s*$|\(\s*$", before, re.I) or re.match(r"\s*[,/;)&]|\s+and\b", after, re.I))
+        in_list = bool(re.search(r"[,/;&]\s*$|\band\s*$|\(\s*$", before, re.I) or re.match(r"\s*[,/;)&]|\s+and\b", after, re.I)
+                       or any(a <= m.start() < b for a, b in runs))
         if code in WORDLIKE and caps and not in_list and t.strip().upper() != code:
             continue
         found.add(code)

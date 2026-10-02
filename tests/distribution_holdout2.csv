@@ -1,0 +1,31 @@
+event_id,expected_class,expected_states
+91602,nationwide,
+65032,nationwide,
+80167,nationwide,PR
+84030,named states,MA MN ND OH SD TN
+82851,nationwide,
+84644,named states,OR
+67210,nationwide,
+81417,nationwide,
+81874,named states,AL CA CO CT FL KY MI NJ OH PA SC TX
+83674,nationwide,
+71106,named states,CA IL WY
+87318,nationwide,CA
+98473,named states,KS MD MN NJ TX VA
+77018,nationwide,
+78880,"US, states not named",
+96758,named states,CT MA ME NH NY RI VT
+78488,"US, states not named",
+74967,nationwide,LA PA WA
+74409,named states,CA CO FL GA ID IL IN LA NC NJ NV NY OR PA SC TN TX UT WA
+77582,named states,VA
+96090,nationwide,CA FL GA KS MO NE NJ PA TN
+64175,nationwide,
+97661,named states,AL CA CO CT FL IL KY MA NY TN TX UT
+96894,named states,IN
+85801,nationwide,
+74640,nationwide,
+91557,named states,AR AZ CA CT DC FL HI IA ID IL IN KS MA MD ME MI MN MO NC NE NH NJ NV NY OH OK PA RI SC TN TX UT VA WI WV
+84666,nationwide,
+65371,named states,CA IL
+92906,nationwide,

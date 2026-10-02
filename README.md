@@ -47,14 +47,24 @@ the export date.
 
 - **Development labels:** 40 events, read by hand while the rules were written. 40/40 get the right class and the
   right set of states. Nine are nationwide lists of 40+ states, where only the class is checked.
-- **Holdout:** 30 events, labelled after the rules were frozen and never used to change them. **26/30 are right.**
-  The four misses:
+- **Holdout 1:** 30 random events, labelled when the rules were first frozen. **26/30 are right.** The misses:
   - "Domestic distribution only-PR" → *US, states not named* (should be Puerto Rico);
   - "No US distribution. Foreign distribution to …" → *US, states not named* (the "US" in "No US" fooled it);
   - "Natonwide" (a typo) → *not parsed*;
   - "Worldwide distribution." → *outside the US only* (labelled nationwide, since worldwide includes the US).
+- **A bug found after holdout 1.** Picking examples for the write-up showed that lists separated only by spaces lost
+  the codes that are also words. "CT FL GA IA IL IN MA NH NJ PA TX WI" came out without GA, IN, MA and PA. Holdout 1
+  never sampled that pattern, but it hit 197 events (0.7%), and in the states table Pennsylvania and Ohio were
+  undercounted by 116 and 113 events. A run of three or more codes now counts as a list. All 40 development labels and holdout 1 still
+  pass.
+- **Holdout 2:** changing the rules meant holdout 1 was no longer a blind test, so 30 new random events were drawn and
+  labelled from the text alone. **26/30 are right.** The misses:
+  - "Nationwide Foreign: AR AU BE … CA …" (country codes read as Arkansas and California);
+  - "Worldwide distribution." again;
+  - "National distribution" (*not parsed*);
+  - "NY and New England" (New England isn't expanded to its six states).
 
-  On new text, expect roughly 85–90% right, not 100%.
+  Across both holdouts it is 52/60, so expect roughly 85–90% right on new text, not 100%.
 - **Independent recompute:** DuckDB reads the raw JSON directly and gets the same 87,508 rows, 27,613 events, 2,978
   date problems and all nine classification-lag medians.
 
