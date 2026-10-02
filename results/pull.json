@@ -1,0 +1,14 @@
+{
+  "food": {
+    "export_date": "2026-09-28",
+    "records": 29463
+  },
+  "drug": {
+    "export_date": "2026-09-28",
+    "records": 17988
+  },
+  "device": {
+    "export_date": "2026-09-28",
+    "records": 40057
+  }
+}

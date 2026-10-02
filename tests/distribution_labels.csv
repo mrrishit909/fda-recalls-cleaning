@@ -1,0 +1,41 @@
+event_id,expected_class,expected_states
+82536,nationwide,AZ CA CO ID IL LA MA MI MO NE NH NJ NY TN TX WI
+94397,named states,KS MO
+67875,named states,MA NJ
+83690,named states,KS MO OK
+85488,nationwide,CA IL ND SC TX VA
+91327,nationwide,*
+65152,nationwide,*
+87819,nationwide,FL MD MS NY PA TX WA
+90940,named states,CA
+65348,named states,*
+86549,nationwide,*
+97037,nationwide,
+94196,nationwide,
+83711,named states,FL
+97565,named states,CA NY
+68093,named states,MN
+97028,nationwide,*
+85206,nationwide,AK CA IL KS MA MO SD
+98030,nationwide,AL AR AZ CA DE FL GA IL IN KS MI MO NC ND NJ NV NY OH OK OR PA SC TN TX UT VA WA
+90159,named states,AZ CT GA OH VA
+76725,named states,IA IL MI NY PA WI
+74378,named states,AK AZ CA FL GA IL IN LA MD MI MO NJ NY OH OR PA PR TN TX UT VA WA
+64080,nationwide,*
+84843,"US, states not named",
+69322,nationwide,*
+91347,nationwide,
+68074,nationwide,
+83500,nationwide,*
+78765,named states,CA IL NM
+67188,nationwide,CA GA IL IN KY MA MD MI MN NC NJ NY OK PA SC TN TX VA WA WI
+72331,named states,AL CA CO DE FL GA IL MA MD MI MN MS NC NJ NM NV NY OH PA TN TX WA
+95297,nationwide,AL AR AZ CA CO DC DE FL GA IA IL IN KS KY MA MD MI MN MO MT NC NH NJ NM NV NY OK OR SC SD TN TX UT VA VT WA WI WV WY
+67634,named states,CA
+82762,named states,CA
+71454,nationwide,
+96043,nationwide,PR
+76731,named states,MO TX
+78248,nationwide,
+79226,outside the US only,
+73777,"US, states not named",*

@@ -1,0 +1,10 @@
+product_type,classification,events,median_days,p90_days
+device,Class I,987,41.0,105.0
+device,Class II,13437,45.0,203.0
+device,Class III,584,52.0,336.4
+drug,Class I,518,63.0,214.6
+drug,Class II,2823,21.0,80.0
+drug,Class III,1101,22.0,84.0
+food,Class I,3022,29.0,90.0
+food,Class II,3876,28.0,79.0
+food,Class III,629,32.0,104.0

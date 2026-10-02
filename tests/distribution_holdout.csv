@@ -1,0 +1,31 @@
+event_id,expected_class,expected_states
+77160,named states,CA FL MI PR TX
+88029,named states,PR
+70500,named states,TX
+93507,named states,AR FL GA IL IN KY MD ME MN NH NV NY SC TN TX VA
+88523,nationwide,
+74742,nationwide,PR
+52634,nationwide,CA FL MO NC OR WI
+91769,nationwide,
+89964,nationwide,
+89090,named states,PA
+99490,nationwide,
+96339,named states,IL IN NC OH
+92389,named states,NY
+73157,named states,FL GA MN NY OH OR SC TN
+89551,nationwide,
+73610,named states,AZ CA CO CT IL IN MD MI MN NY PA SC TN VA WA WI
+91006,outside the US only,
+65487,nationwide,ND OH SC
+67233,outside the US only,
+97486,nationwide,
+91970,nationwide,CA CT FL IL OH SC TX WI
+78505,nationwide,
+97820,named states,CA CO FL PR WA
+69751,named states,CA CO OH
+68841,nationwide,
+67086,named states,IL NC NJ NY PA TX
+87803,nationwide,
+98027,nationwide,
+83145,nationwide,
+63297,nationwide,

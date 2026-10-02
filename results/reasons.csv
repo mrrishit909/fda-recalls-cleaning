@@ -1,0 +1,36 @@
+product_type,reason_class,events
+device,Product defect / malfunction,5843
+device,other,4170
+device,Labeling / packaging,2193
+device,Sterility / microbial,1465
+device,CGMP / manufacturing,753
+device,Foreign material,237
+device,Regulatory / approval,196
+device,Potency / dissolution / impurity,150
+device,Listeria,7
+device,Undeclared allergen,6
+device,E. coli,5
+device,Salmonella,4
+drug,Potency / dissolution / impurity,1522
+drug,Sterility / microbial,870
+drug,Labeling / packaging,607
+drug,other,480
+drug,CGMP / manufacturing,413
+drug,Product defect / malfunction,388
+drug,Foreign material,185
+drug,Undeclared allergen,176
+drug,Regulatory / approval,48
+drug,E. coli,2
+drug,Salmonella,2
+food,Undeclared allergen,2858
+food,other,1056
+food,Salmonella,911
+food,Listeria,909
+food,Labeling / packaging,644
+food,Foreign material,622
+food,Sterility / microbial,462
+food,Product defect / malfunction,149
+food,E. coli,119
+food,CGMP / manufacturing,96
+food,Regulatory / approval,53
+food,Potency / dissolution / impurity,12

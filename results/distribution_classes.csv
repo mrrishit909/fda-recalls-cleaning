@@ -1,0 +1,19 @@
+product_type,distribution_class,events
+device,"US, states not named",349
+device,contradictory (nationwide ... only),29
+device,named states,3934
+device,nationwide,9718
+device,not parsed,183
+device,outside the US only,816
+drug,"US, states not named",64
+drug,contradictory (nationwide ... only),2
+drug,named states,760
+drug,nationwide,3787
+drug,not parsed,69
+drug,outside the US only,11
+food,"US, states not named",202
+food,contradictory (nationwide ... only),1
+food,named states,6235
+food,nationwide,1154
+food,not parsed,215
+food,outside the US only,84

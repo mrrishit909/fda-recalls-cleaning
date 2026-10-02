@@ -1,0 +1,27 @@
+product_type,quantity_unit,rows
+device,bottles,22
+device,cases,563
+device,devices,4010
+device,no number,2447
+device,other or none,14271
+device,packages,1005
+device,units,17686
+device,vials,53
+drug,bottles,3786
+drug,cases,245
+drug,devices,101
+drug,no number,2708
+drug,other or none,5152
+drug,packages,2016
+drug,pounds,18
+drug,units,1062
+drug,vials,2900
+food,bottles,879
+food,cases,7354
+food,devices,24
+food,no number,3759
+food,other or none,6841
+food,packages,1763
+food,pounds,3615
+food,units,5226
+food,vials,2
